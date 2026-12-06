@@ -1,0 +1,99 @@
+<template>
+<style>
+  @font-face {
+    font-family: "Shandong Huiwen";
+    src: url("assets/fonts/shanghai-huiwen-mincho.woff") format("woff");
+    font-display: swap;
+  }
+  #root { position: absolute; inset: 0; }
+  .shandong-phrase, .shandong-city { position: absolute; inset: 0; }
+  .shandong-phrase { text-align: center; }
+  .shandong-phrase p {
+    position: absolute;
+    left: 300px;
+    right: 300px;
+    top: 444px;
+    margin: 0;
+    color: #fcf6e8;
+    font: 400 94px/1.15 "Shandong Huiwen", serif;
+    letter-spacing: .055em;
+    padding-left: .055em;
+    text-shadow: 0 2px 12px rgba(11, 16, 24, .46);
+  }
+  #shandong-see-word { top: 432px; font-size: 104px; }
+  .shandong-life-type {
+    position: absolute;
+    left: 0;
+    top: 341px;
+    width: 100%;
+    height: 230px;
+    overflow: visible;
+    color: #fcf6e8;
+    font: 400 157px "Shandong Huiwen", serif;
+    letter-spacing: .035em;
+  }
+  .shandong-life-type text { fill: currentColor; }
+  .shandong-city-lockup {
+    position: absolute;
+    top: 332px;
+    left: 470px;
+    right: 470px;
+    color: #fff5df;
+    text-align: center;
+    text-shadow: 0 4px 28px rgba(10, 17, 29, .65);
+  }
+  .shandong-city-lockup h1 {
+    margin: 0;
+    padding-left: .11em;
+    font: 400 164px/1.03 "Shandong Huiwen", serif;
+    letter-spacing: .11em;
+  }
+  .shandong-city-lockup p {
+    margin: 17px 0 0;
+    padding-left: .29em;
+    font: 500 29px/1.26 "EB Garamond", serif;
+    letter-spacing: .29em;
+  }
+</style>
+<div data-hf-id="hf-1myb" id="root" data-composition-id="shandong-type" data-width="1920" data-height="1080" data-composition-variables="[{&quot;id&quot;:&quot;river-line&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;第一句&quot;,&quot;default&quot;:&quot;山海之间&quot;},{&quot;id&quot;:&quot;see-line&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;第二句&quot;,&quot;default&quot;:&quot;看见&quot;},{&quot;id&quot;:&quot;city-life&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;第三句&quot;,&quot;default&quot;:&quot;齐鲁&quot;},{&quot;id&quot;:&quot;city-name&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;城市中文名&quot;,&quot;default&quot;:&quot;山东&quot;},{&quot;id&quot;:&quot;city-name-en&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;城市英文名&quot;,&quot;default&quot;:&quot;SHANDONG&quot;}]">
+  <div data-hf-id="hf-lxgr" id="shandong-river-phrase" class="clip shandong-phrase" data-start="0" data-duration="2.48" data-track-index="0">
+    <p data-hf-id="hf-v5c1" data-var-text="river-line">山海之间</p>
+  </div>
+  <div data-hf-id="hf-8lz2" id="shandong-see-phrase" class="clip shandong-phrase" data-start="2.48" data-duration="1.52" data-track-index="0">
+    <p data-hf-id="hf-h3ae" id="shandong-see-word" data-var-text="see-line">看见</p>
+  </div>
+  <div data-hf-id="hf-57yy" id="shandong-life-phrase" class="clip shandong-phrase" data-start="4" data-duration="3.48" data-track-index="0">
+    <svg data-hf-id="hf-3jr5" class="shandong-life-type" id="shandong-life-word" viewBox="0 0 1920 230" aria-label="齐鲁">
+      <path data-hf-id="hf-km5s" id="shandong-title-crest" d="M 545 227 Q 960 165 1375 227" fill="none"></path>
+      <text data-hf-id="hf-z5z2" text-anchor="middle"><textPath data-hf-id="hf-82wk" href="#shandong-title-crest" startOffset="50%" data-var-text="city-life">齐鲁</textPath></text>
+    </svg>
+  </div>
+  <div data-hf-id="hf-kgmp" id="shandong-city-title" class="clip shandong-city" data-start="7.48" data-duration="4.12" data-track-index="0">
+    <div data-hf-id="hf-8809" class="shandong-city-lockup">
+      <h1 data-hf-id="hf-eqro" data-var-text="city-name">山东</h1>
+      <p data-hf-id="hf-7hzk" id="shandong-city-en" data-var-text="city-name-en">SHANDONG</p>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const timeline = gsap.timeline({ paused: true });
+  timeline.fromTo("#shandong-life-word", { scale: 1, transformOrigin: "50% 196px" }, {
+    scale: 1.14, duration: 3.48, ease: "none", immediateRender: false,
+  }, 4);
+  // 浅底用深色字。在素材硬切的同一帧换墨色，弧线上方的位置保持一致。
+  timeline.set("#shandong-life-word", { color: "#211b18" }, 5.24);
+  timeline.set("#shandong-life-word", { color: "#fcf6e8" }, 5.48);
+  timeline.set("#shandong-life-word", { color: "#211b18" }, 6.64);
+  timeline.set("#shandong-life-word", { color: "#fcf6e8" }, 6.92);
+  timeline.fromTo("#shandong-city-en", { opacity: 0 }, {
+    opacity: 1, duration: 0.24, ease: "power1.out", immediateRender: false,
+  }, 7.56);
+  timeline.fromTo(".shandong-city-lockup", { y: 0, opacity: 1 }, {
+    y: -285, opacity: 0, duration: 1.28, ease: "power2.in", immediateRender: false,
+  }, 10.18);
+  timeline.set({}, {}, 11.6);
+  window.__timelines["shandong-type"] = timeline;
+})();
+</script>
+</template>

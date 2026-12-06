@@ -3,61 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1920, height=1080">
-  <title>上海 · 顺着江流</title>
+  <title>山东 · 山海之间</title>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
   <style>
     html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #101d30; }
     #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
-    .shanghai-river-view { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .shanghai-intro-turn, .shanghai-outro-turn, .shanghai-outro-view {
+    .shandong-river-view { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .shandong-intro-turn, .shandong-outro-turn, .shandong-outro-view {
       position: absolute; inset: 0; pointer-events: none;
     }
-    .shanghai-intro-turn .shanghai-river-view, .shanghai-outro-turn .shanghai-river-view {
-      inset: -2% auto auto -2%; width: 104%; height: 104%;
+    .shandong-intro-turn .shandong-river-view, .shandong-outro-turn .shandong-river-view {
+      inset: -2.5% auto auto -2%; width: 104%; height: 112%;
     }
-    #shanghai-type { z-index: 2; }
+    #shandong-type { z-index: 2; }
   </style>
 </head>
 <body>
   <main data-hf-id="hf-199x" id="root" data-composition-id="main" data-start="0" data-duration="20"
         data-fps="25" data-width="1920" data-height="1080">
-    <div data-hf-id="hf-05db" class="shanghai-intro-turn" data-layout-allow-overflow>
-      <video data-hf-id="hf-9mi4" id="shanghai-river-open" class="clip shanghai-river-view" src="assets/shanghai-motion-huangpu-roll.mp4"
+    <div data-hf-id="hf-05db" class="shandong-intro-turn" data-layout-allow-overflow>
+      <video data-hf-id="hf-9mi4" id="shandong-river-open" class="clip shandong-river-view" src="assets/shandong-motion-taishan-summit.mp4"
              data-start="0" data-duration="2.44" data-track-index="0" muted playsinline></video>
     </div>
-    <div data-hf-id="hf-hly7" id="shanghai-montage" class="clip" data-composition-id="shanghai-montage"
-         data-composition-src="compositions/shanghai-montage.html" data-start="2.44" data-duration="5.96"
+    <div data-hf-id="hf-hly7" id="shandong-land" class="clip" data-composition-id="shandong-land"
+         data-composition-src="compositions/shandong-land.html" data-start="2.44" data-duration="5.96"
          data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-    <div data-hf-id="hf-zpvs" id="shanghai-river-city" class="clip" data-composition-id="shanghai-river-city"
-         data-composition-src="compositions/shanghai-river-city.html" data-start="8.4" data-duration="4"
+    <div data-hf-id="hf-zpvs" id="shandong-coast" class="clip" data-composition-id="shandong-coast"
+         data-composition-src="compositions/shandong-coast.html" data-start="8.4" data-duration="4"
          data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-    <div data-hf-id="hf-y3sa" id="shanghai-city-details" class="clip" data-composition-id="shanghai-city-details"
-         data-composition-src="compositions/shanghai-city-details.html" data-start="12.4" data-duration="3.48"
+    <div data-hf-id="hf-y3sa" id="shandong-details" class="clip" data-composition-id="shandong-details"
+         data-composition-src="compositions/shandong-details.html" data-start="12.4" data-duration="3.48"
          data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-    <div data-hf-id="hf-w578" class="shanghai-outro-view" data-layout-allow-overflow>
-      <div data-hf-id="hf-5aqr" class="shanghai-outro-turn">
-        <video data-hf-id="hf-tqlp" id="shanghai-river-close" class="clip shanghai-river-view" src="assets/shanghai-motion-huangpu-roll.mp4"
+    <div data-hf-id="hf-w578" class="shandong-outro-view" data-layout-allow-overflow>
+      <div data-hf-id="hf-5aqr" class="shandong-outro-turn">
+        <video data-hf-id="hf-tqlp" id="shandong-river-close" class="clip shandong-river-view" src="assets/shandong-motion-taishan-summit.mp4"
                data-start="15.88" data-duration="4.12" data-track-index="0" data-media-start="0.70" muted playsinline></video>
       </div>
     </div>
-    <div data-hf-id="hf-9cbj" id="shanghai-type" class="clip" data-composition-id="shanghai-type"
-         data-composition-src="compositions/shanghai-type.html" data-start="8.4" data-duration="11.6"
+    <div data-hf-id="hf-9cbj" id="shandong-type" class="clip" data-composition-id="shandong-type"
+         data-composition-src="compositions/shandong-type.html" data-start="8.4" data-duration="11.6"
          data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-    <audio data-hf-id="hf-96td" id="shanghai-music" class="clip" src="assets/HeyGen music 4c941d30.mp3"
+    <audio data-hf-id="hf-96td" id="shandong-music" class="clip" src="assets/HeyGen music 4c941d30.mp3"
            data-start="0" data-duration="20" data-track-index="3" data-timeline-role="music"
            data-volume="0.86" data-fade-in="0.12" data-fade-out="1.08"></audio>
   </main>
   <script>
     window.__timelines = window.__timelines || {};
     const timeline = gsap.timeline({ paused: true });
-    timeline.fromTo(".shanghai-intro-turn", { rotation: .65, transformOrigin: "50% 3246px" }, {
+    timeline.fromTo(".shandong-intro-turn", { rotation: .65, transformOrigin: "50% 3246px" }, {
       rotation: -.65, duration: 2.44, ease: "none",
     }, 0);
-    timeline.fromTo(".shanghai-outro-turn", { rotation: .54, transformOrigin: "50% 3246px" }, {
+    timeline.fromTo(".shandong-outro-turn", { rotation: .54, transformOrigin: "50% 3246px" }, {
       rotation: -.55, duration: 4.12, ease: "none", immediateRender: false,
     }, 15.88);
-    timeline.set(".shanghai-outro-view", { scale: 1.36, y: 180 }, 0);
-    timeline.fromTo(".shanghai-outro-view", { scale: 1.36, y: 180 }, {
+    timeline.set(".shandong-outro-view", { scale: 1.36, y: 180 }, 0);
+    timeline.fromTo(".shandong-outro-view", { scale: 1.36, y: 180 }, {
       scale: 1, y: 0, duration: 1.38, ease: "power2.in", immediateRender: false,
     }, 18.58);
     window.__timelines["main"] = timeline;
